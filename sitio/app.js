@@ -181,6 +181,7 @@
       window.scrollTo({ top: 0, behavior: "auto" });
     }
     icons();
+    syncHeaderTone();
   }
 
   function onRoute() {
@@ -190,6 +191,47 @@
 
   window.addEventListener("hashchange", onRoute);
   window.addEventListener("popstate", onRoute);
+
+  /* ---------- header tone: adapts to what is behind it ---------- */
+  var headerEl = document.querySelector(".site-header");
+  var toneFrame = null;
+
+  function imageBehindHeader() {
+    var hh = headerEl.getBoundingClientRect().height;
+    var y = Math.round(hh * 0.72);
+    var xs = [0.18, 0.5, 0.82];
+    for (var i = 0; i < xs.length; i++) {
+      var stack = document.elementsFromPoint(Math.round(window.innerWidth * xs[i]), y);
+      for (var j = 0; j < stack.length && j < 14; j++) {
+        var el = stack[j];
+        if (headerEl.contains(el)) continue;
+        if (el.tagName === "IMG") return true;
+        var cs = window.getComputedStyle(el);
+        if (cs.backgroundImage.indexOf("url(") !== -1) return true;
+        if (/^rgb\(/.test(cs.backgroundColor)) return false;
+      }
+    }
+    return false;
+  }
+
+  function syncHeaderTone() {
+    if (!headerEl) return;
+    var scrolled = window.scrollY > 4;
+    var onImage = imageBehindHeader();
+    headerEl.classList.toggle("is-scrolled", scrolled);
+    headerEl.classList.toggle("is-on-image", onImage);
+  }
+
+  function queueHeaderTone() {
+    if (toneFrame) return;
+    toneFrame = window.requestAnimationFrame(function () {
+      toneFrame = null;
+      syncHeaderTone();
+    });
+  }
+
+  window.addEventListener("scroll", queueHeaderTone, { passive: true });
+  window.addEventListener("resize", queueHeaderTone);
 
   /* ---------- dropdown (Conócenos) ---------- */
   var dropdownBtn = $(".dropdown-toggle");
