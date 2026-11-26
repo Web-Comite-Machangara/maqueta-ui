@@ -13,9 +13,27 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body data-page="inicio">
+  <svg class="glass-filter-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="header-lens" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.004" numOctaves="1" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="220" xChannelSelector="R" yChannelSelector="G" result="warped" />
+      <feComposite in="warped" in2="SourceGraphic" operator="over" />
+    </filter>
+    <filter id="header-lens-v" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.002 0.004" numOctaves="1" seed="11" result="noise" />
+      <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.5  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0" result="map" />
+      <feDisplacementMap in="SourceGraphic" in2="map" scale="220" xChannelSelector="R" yChannelSelector="G" result="warped" />
+      <feComposite in="warped" in2="SourceGraphic" operator="over" />
+    </filter>
+  </svg>
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
+    <div class="header-lens" aria-hidden="true">
+      <div class="header-lens-inner">
+        <div class="header-lens-photo"></div>
+      </div>
+    </div>
     <div class="topbar">
       <div class="tb-left">
         <span class="tb-item"><i data-lucide="map-pin" class="tb-icon"></i> Cuenca del río Machángara · Cuenca — Ecuador</span>

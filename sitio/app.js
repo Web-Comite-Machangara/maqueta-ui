@@ -194,6 +194,8 @@
 
   /* ---------- header tone: adapts to what is behind it ---------- */
   var headerEl = document.querySelector(".site-header");
+  var heroEl = document.querySelector("#inicio .home-hero");
+  var lensLayer = document.querySelector(".header-lens");
   var toneFrame = null;
 
   function imageBehindHeader() {
@@ -208,7 +210,7 @@
         if (el.tagName === "IMG") return true;
         var cs = window.getComputedStyle(el);
         if (cs.backgroundImage.indexOf("url(") !== -1) return true;
-        if (/^rgb\(/.test(cs.backgroundColor)) return false;
+        if (/^rgb\(/.test(cs.backgroundColor)) break;
       }
     }
     return false;
@@ -218,8 +220,29 @@
     if (!headerEl) return;
     var scrolled = window.scrollY > 4;
     var onImage = imageBehindHeader();
+    var overHero = false;
+    if (heroEl && document.body.getAttribute("data-page") === "inicio") {
+      var hr = heroEl.getBoundingClientRect();
+      overHero = hr.top <= 0 && hr.bottom >= headerEl.offsetHeight;
+    }
+    if (lensLayer && heroEl) {
+      var vw = document.documentElement.clientWidth;
+      var heroH = heroEl.offsetHeight;
+      var heroImg = heroEl.querySelector(".hero-media img");
+      var nw = heroImg && heroImg.naturalWidth ? heroImg.naturalWidth : 1800;
+      var nh = heroImg && heroImg.naturalHeight ? heroImg.naturalHeight : 1350;
+      var sc = Math.max(vw / nw, heroH / nh);
+      var iw = nw * sc;
+      var ih = nh * sc;
+      lensLayer.style.setProperty("--lens-w", iw + "px");
+      lensLayer.style.setProperty("--lens-h", ih + "px");
+      lensLayer.style.setProperty("--lens-left", ((vw - iw) / 2) + "px");
+      lensLayer.style.setProperty("--lens-top", ((heroH - ih) * 0.55) + "px");
+      lensLayer.style.setProperty("--lens-shift", window.scrollY + "px");
+    }
     headerEl.classList.toggle("is-scrolled", scrolled);
     headerEl.classList.toggle("is-on-image", onImage);
+    headerEl.classList.toggle("is-over-hero", overHero);
   }
 
   function queueHeaderTone() {
