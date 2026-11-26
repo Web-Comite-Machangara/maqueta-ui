@@ -1189,6 +1189,12 @@ body[data-page="inicio"] .sidebar { display: none; }
   isolation: auto; overflow: visible;
 }
 #inicio .home-logros .stat-card::after { content: none; }
+#inicio .home-logros .stat-value {
+  font-size: clamp(42px, 5.2vw, 76px);
+  line-height: 1;
+  letter-spacing: -2.5px;
+  font-variant-numeric: tabular-nums;
+}
 
 #inicio .home-noticias .embed-body { -webkit-line-clamp: 3; }
 #inicio .news-card { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }

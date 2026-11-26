@@ -1021,11 +1021,49 @@
     els.forEach(function (el) { io.observe(el); });
   }
 
+  /* ---------- count up en logros ---------- */
+  function initCounters() {
+    var values = $$("#inicio .home-logros .stat-value");
+    if (!values.length) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var parts = values.map(function (el) {
+      var m = el.textContent.match(/^(\D*?)(\d+)([\s\S]*)$/);
+      return m ? { el: el, pre: m[1], n: parseInt(m[2], 10), post: m[3] } : null;
+    }).filter(Boolean);
+    if (!parts.length) return;
+    function setFinal(item) { item.el.textContent = item.pre + item.n + item.post; }
+    if (reduce) { parts.forEach(setFinal); return; }
+    parts.forEach(function (item) { item.el.textContent = item.pre + "0" + item.post; });
+    function run(item) {
+      var start = null;
+      var dur = 1100;
+      function step(t) {
+        if (start === null) start = t;
+        var p = Math.min(1, (t - start) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        item.el.textContent = item.pre + Math.round(item.n * e) + item.post;
+        if (p < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+    var section = document.querySelector("#inicio .home-logros");
+    if (!section || !("IntersectionObserver" in window)) { parts.forEach(setFinal); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        parts.forEach(run);
+        io.disconnect();
+      });
+    }, { threshold: 0.35 });
+    io.observe(section);
+  }
+
   /* ---------- init ---------- */
   function init() {
     renderVideos();
     onRoute();
     initReveal();
+    initCounters();
   }
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", init);
