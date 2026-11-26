@@ -1241,6 +1241,64 @@ body[data-page="inicio"] .sidebar { display: none; }
 #inicio .link-arrow,
 #inicio .news-source { color: var(--navy); }
 
+/* ---------- Liquid glass: cards ---------- */
+.stat-card,
+.info-card,
+.action-card,
+.quote-card,
+.person-card,
+.news-card,
+.embed-card,
+.file-list,
+.calendar-card,
+.form-card,
+.map-card,
+.note-card,
+.side-card,
+.album-card,
+.video-card,
+.event-card,
+.member-card,
+.feature-news,
+.doc-list {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  background-color: transparent;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .9) 0%, rgba(255, 255, 255, .68) 48%, rgba(255, 255, 255, .84) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .95),
+    inset 0 -12px 20px -16px rgba(39, 53, 118, .35),
+    0 10px 30px -14px rgba(39, 53, 118, .4);
+}
+.stat-card::after,
+.info-card::after,
+.action-card::after,
+.quote-card::after,
+.person-card::after,
+.news-card::after,
+.embed-card::after,
+.file-list::after,
+.calendar-card::after,
+.form-card::after,
+.map-card::after,
+.note-card::after,
+.side-card::after,
+.album-card::after,
+.video-card::after,
+.event-card::after,
+.member-card::after,
+.feature-news::after,
+.doc-list::after {
+  content: "";
+  position: absolute; z-index: -1;
+  left: -30%; right: -30%; top: -60%; height: 190%;
+  background: radial-gradient(70% 60% at 30% 8%, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, 0) 68%);
+  opacity: .3;
+  pointer-events: none;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   :root { --pad: 40px; }
