@@ -134,18 +134,41 @@ ul { margin: 0; padding: 0; list-style: none; }
 .brand-name { font-family: var(--font-display); font-weight: 700; font-size: 18px; line-height: 1.15; color: var(--slate); }
 .brand-sub { font-size: 11.5px; color: var(--muted-fg); line-height: 1.4; }
 
-.nav { display: flex; align-items: center; gap: 30px; }
+.nav { display: flex; align-items: center; gap: 8px; }
 .nav-item { position: relative; }
-.nav-item-head { display: flex; align-items: center; justify-content: space-between; gap: 2px; }
-.nav-item-head .dropdown-toggle { min-width: 24px; padding: 8px 3px; justify-content: center; }
+.nav-item-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 0;
+  border-radius: 10px;
+  transition: background-color .18s ease, box-shadow .18s ease;
+}
+.nav-item-head .dropdown-toggle { min-width: 26px; padding: 9px 10px 9px 4px; border-radius: 0 10px 10px 0; justify-content: center; }
 .nav-link {
   display: inline-flex; align-items: center; gap: 5px;
   font-size: 15px; font-weight: 600; color: var(--slate);
-  padding: 8px 0; border-radius: 6px;
+  padding: 9px 16px; border-radius: 10px;
+  transition: color .18s ease, background-color .18s ease, box-shadow .18s ease;
 }
+.nav-item-head .nav-link { padding: 9px 4px 9px 16px; border-radius: 10px 0 0 10px; }
 .nav-link:hover { color: var(--blue); }
 .nav-link.is-active { color: var(--blue); }
 .nav-link .chev { font-size: 14px; color: var(--muted-fg); }
+.nav > .nav-link:hover,
+.nav > .nav-link:focus-visible,
+.nav-item-head:hover {
+  background-color: rgba(33, 141, 202, .14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .9),
+    0 8px 18px -12px rgba(39, 53, 118, .45);
+}
+.site-header.is-on-image .nav > .nav-link:hover,
+.site-header.is-on-image .nav > .nav-link:focus-visible,
+.site-header.is-on-image .nav-item-head:hover {
+  background-color: rgba(255, 255, 255, .2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .45),
+    0 8px 18px -14px rgba(0, 0, 0, .6);
+}
+.site-header.is-on-image .nav-item-head:hover .nav-link { color: #fff; }
 .dropdown-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
 .chev { transition: transform .18s ease; }
 
@@ -1310,6 +1333,7 @@ html.js-reveal .reveal.is-visible { opacity: 1; transform: none; }
   }
   .nav.open { display: flex; }
   .nav-link { padding: 10px 0; }
+  .nav-item-head .nav-link { padding: 10px 0; }
   .nav-item-head .dropdown-toggle { min-width: 40px; min-height: 40px; padding: 10px 0; }
   .dropdown { position: static; width: 100%; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; padding: 0 0 0 14px; display: none; }
   .nav-item.open .dropdown { display: block; }
