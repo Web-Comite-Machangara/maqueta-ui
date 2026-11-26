@@ -152,6 +152,7 @@
       node.hidden = node.id !== page;
     });
     currentPage = page;
+    document.body.setAttribute("data-page", page);
     setActiveNav(page);
     setSidebar(page);
     if (page === "agenda") {

@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body data-page="inicio">
   <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
   <header class="site-header">
@@ -112,12 +112,13 @@
 
         <!-- ================= INICIO ================= -->
         <section class="page" id="inicio" data-page="inicio" aria-labelledby="inicio-title">
-          <div class="hero">
-            <div class="hero-media" aria-hidden="true"></div>
-            <div class="hero-content">
-              <p class="hero-brand"><span class="hero-brand-icon"><i data-lucide="droplet"></i></span> Comité de Conservación del Río Machángara</p>
+          <div class="hero home-hero">
+            <div class="hero-media">
+              <img src="img/portada-inicio.webp" alt="Vista de la subcuenca del río Machángara al atardecer" width="1800" height="1350" fetchpriority="high" decoding="async" />
+            </div>
+            <div class="hero-content home-hero-content">
               <span class="chip chip-lime">PROTECCIÓN DEL AGUA Y DEL TERRITORIO</span>
-              <h1 class="hero-title" id="inicio-title">Cuidamos el río, los páramos y las comunidades de la subcuenca del Machángara</h1>
+              <h1 class="hero-title home-hero-title" id="inicio-title">Cuidamos el río, los páramos y las comunidades de la subcuenca del Machángara</h1>
               <p class="hero-text">Instituciones públicas, academia y comunidades trabajando juntas por la conservación de la fuente de agua de Cuenca.</p>
               <div class="hero-actions">
                 <a class="btn btn-light" href="#conocenos/historia">Conócenos</a>
@@ -126,16 +127,91 @@
             </div>
           </div>
 
-          <section class="section">
-            <h2 class="section-title">Quiénes somos</h2>
-            <p class="section-text">El Comité de Conservación de la Cuenca del Río Machángara articula a instituciones públicas y privadas, la academia y las comunidades para proteger la subcuenca que abastece de agua a Cuenca y a miles de familias.</p>
-            <p class="section-text muted">Nuestro trabajo combina el cuidado de los páramos, el monitoreo ambiental, los proyectos productivos comunitarios y la respuesta ante incendios forestales, con una gestión participativa y basada en datos.</p>
-            <a class="link-arrow" href="#conocenos" data-section="historia">Conoce más sobre nuestra historia <i data-lucide="arrow-right"></i></a>
+          <nav class="home-access" aria-label="Accesos rápidos">
+            <a class="home-access-card" href="#documentos">
+              <span class="card-icon"><i data-lucide="folder"></i></span>
+              <span class="home-access-body">
+                <span class="home-access-title">Documentos</span>
+                <span class="home-access-sub">Repositorio documental</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="home-access-arrow"></i>
+            </a>
+            <a class="home-access-card" href="#galeria">
+              <span class="card-icon"><i data-lucide="image"></i></span>
+              <span class="home-access-body">
+                <span class="home-access-title">Galería</span>
+                <span class="home-access-sub">Álbumes temáticos</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="home-access-arrow"></i>
+            </a>
+            <a class="home-access-card" href="#agenda">
+              <span class="card-icon"><i data-lucide="calendar"></i></span>
+              <span class="home-access-body">
+                <span class="home-access-title">Agenda</span>
+                <span class="home-access-sub">Próximos eventos</span>
+              </span>
+              <i data-lucide="arrow-up-right" class="home-access-arrow"></i>
+            </a>
+          </nav>
+
+          <section class="home-statement" aria-labelledby="inicio-quienes-title">
+            <h2 class="side-label" id="inicio-quienes-title">QUIÉNES SOMOS</h2>
+            <div class="home-statement-body">
+              <p class="home-statement-text">El Comité de Conservación de la Cuenca del Río Machángara articula a instituciones públicas y privadas, la academia y las comunidades para proteger la subcuenca que abastece de agua a Cuenca y a miles de familias.</p>
+              <a class="link-arrow" href="#conocenos" data-section="historia">Conoce más sobre nuestra historia <i data-lucide="arrow-right"></i></a>
+            </div>
           </section>
 
-          <section class="section">
-            <h2 class="section-title">Logros e indicadores</h2>
-            <p class="section-sub">Un resumen de los principales resultados de gestión del Comité, con iconografía uniforme.</p>
+          <div class="home-photo-band">
+            <figure class="home-photo home-photo-tall">
+              <img src="img/galeria/Paisajes/paisajes%201.jpg" alt="Ganado pastando en los pastizales de la subcuenca" width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="home-photo home-photo-offset">
+              <img src="img/galeria/Paisajes/paisajes%203.jpeg" alt="Reunión de trabajo del Comité con técnicos e instituciones" width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+            <figure class="home-photo home-photo-slim">
+              <img src="img/galeria/Paisajes/paisajes%205.jpeg" alt="Feria de agroproductores de la cuenca del Machángara" width="1200" height="900" loading="lazy" decoding="async" />
+            </figure>
+          </div>
+
+          <section class="section home-community" aria-labelledby="inicio-comunidad-title">
+            <div class="home-community-media">
+              <figure class="home-community-photo">
+                <img src="img/galeria/Produccion%20Agropecuaria/produccion%20agropecuaria15.jpg" alt="Cultivos protegidos con malla en la subcuenca del río Machángara" width="1200" height="1600" loading="lazy" decoding="async" />
+              </figure>
+              <figure class="home-community-photo home-community-photo-offset">
+                <img src="img/galeria/Produccion%20Agropecuaria/produccion%20agropecuaria18.jpg" alt="Productores recorriendo cultivos protegidos con malla" width="1200" height="1600" loading="lazy" decoding="async" />
+              </figure>
+            </div>
+            <div class="home-community-body">
+              <p class="side-label">PARTICIPACIÓN Y GESTIÓN COMUNITARIA</p>
+              <h2 class="section-title" id="inicio-comunidad-title">Gestión participativa</h2>
+              <p class="section-text">Articulación entre instituciones, comunidades y actores locales para la gestión de la cuenca.</p>
+              <p class="section-text">Iniciativas orientadas a promover prácticas productivas sostenibles y fortalecer las actividades agropecuarias de las comunidades.</p>
+              <a class="link-arrow" href="#conocenos" data-section="que-hacemos">Conócenos <i data-lucide="arrow-right"></i></a>
+            </div>
+          </section>
+
+          <section class="section home-conservation" aria-labelledby="inicio-conservacion-title">
+            <figure class="home-conservation-media">
+              <img src="img/paramo-andino.webp" alt="Ganado pastando en las laderas de la subcuenca del río Machángara" width="1600" height="1200" loading="lazy" decoding="async" />
+            </figure>
+            <div class="home-conservation-body">
+              <div class="home-conservation-copy">
+                <h2 class="section-title" id="inicio-conservacion-title">Conservación de la cuenca</h2>
+                <p class="section-text">La conservación de la cuenca se sostiene en el trabajo diario de guardaparques, técnicos y comunidades que protegen los páramos y vigilan el estado del agua.</p>
+                <a class="link-arrow" href="#conocenos" data-section="territorio">Conoce el territorio y la conservación <i data-lucide="arrow-right"></i></a>
+              </div>
+              <ul class="feature-list">
+                <li><span class="feature-icon"><i data-lucide="mountain"></i></span> Protección de páramos y fuentes de agua</li>
+                <li><span class="feature-icon"><i data-lucide="activity"></i></span> Monitoreo de calidad y cantidad del agua</li>
+                <li><span class="feature-icon"><i data-lucide="users"></i></span> Trabajo conjunto con las comunidades</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="section home-logros" aria-labelledby="inicio-logros-title">
+            <h2 class="section-title" id="inicio-logros-title">Logros e indicadores</h2>
             <div class="cards-4">
               <article class="stat-card"><span class="card-icon"><i data-lucide="users"></i></span><strong class="stat-value">11 + 1</strong><p class="stat-label">Instituciones y organizaciones que conforman el Comité</p></article>
               <article class="stat-card"><span class="card-icon"><i data-lucide="mountain"></i></span><strong class="stat-value">≈ 325</strong><p class="stat-label">km² de subcuenca bajo conservación</p></article>
@@ -145,23 +221,7 @@
             <p class="note">Cifras de referencia de la maqueta; se actualizarán con datos oficiales del Comité.</p>
           </section>
 
-          <section class="section">
-            <h2 class="section-title">Conservación de la cuenca</h2>
-            <div class="split">
-              <div class="media media-tall" aria-hidden="true"><span>Fotografía: páramo andino — pendiente de material oficial</span></div>
-              <div class="split-body">
-                <p class="section-text">La conservación de la cuenca se sostiene en el trabajo diario de guardaparques, técnicos y comunidades que protegen los páramos y vigilan el estado del agua.</p>
-                <ul class="feature-list">
-                  <li><span class="feature-icon"><i data-lucide="mountain"></i></span> Protección de páramos y fuentes de agua</li>
-                  <li><span class="feature-icon"><i data-lucide="activity"></i></span> Monitoreo de calidad y cantidad del agua</li>
-                  <li><span class="feature-icon"><i data-lucide="users"></i></span> Trabajo conjunto con las comunidades</li>
-                </ul>
-                <a class="link-arrow" href="#conocenos" data-section="territorio">Conoce el territorio y la conservación <i data-lucide="arrow-right"></i></a>
-              </div>
-            </div>
-          </section>
-
-          <section class="section">
+          <section class="section home-map">
             <div class="map-card">
               <div class="map-head">
                 <div>
@@ -202,13 +262,15 @@
             </div>
           </section>
 
-          <section class="section">
+          <section class="section home-noticias">
             <h2 class="section-title">Noticias y redes sociales</h2>
             <div class="news-grid">
               <div class="news-col">
                 <p class="side-label">NOTICIAS DESTACADAS</p>
                 <article class="news-card">
-                  <div class="media media-sm" aria-hidden="true"><span>Monitoreo del agua</span></div>
+                  <figure class="news-media">
+                    <img src="img/monitoreo-agua.webp" alt="Técnicos y comuneros registrando datos durante el monitoreo del agua en el páramo" width="1280" height="960" loading="lazy" decoding="async" />
+                  </figure>
                   <div class="news-body">
                     <p class="news-source">EL MERCURIO</p>
                     <h3 class="news-title">Instituciones fortalecen el monitoreo del agua en el río Machángara</h3>
@@ -216,7 +278,9 @@
                   </div>
                 </article>
                 <article class="news-card">
-                  <div class="media media-sm" aria-hidden="true"><span>Equipo de conservación</span></div>
+                  <figure class="news-media">
+                    <img src="img/equipo-de-conservacion.webp" alt="Equipo de conservación en el páramo de la subcuenca del Machángara" width="1280" height="960" loading="lazy" decoding="async" />
+                  </figure>
                   <div class="news-body">
                     <p class="news-source">EL UNIVERSO</p>
                     <h3 class="news-title">Comunidades y guardaparques protegen los páramos de la subcuenca</h3>
@@ -269,6 +333,15 @@
                 <p class="quote-text">Aprendí que el páramo es la fábrica de agua de nuestra ciudad.</p>
                 <div class="quote-person"><span class="person-avatar">AC</span><div><p class="person-name">Ana Cárdenas</p><p class="person-role">Voluntaria de monitoreo</p></div></div>
               </article>
+            </div>
+          </section>
+
+          <section class="section" aria-labelledby="inicio-invite-title">
+            <div class="banner banner-grad home-invite">
+              <div>
+                <h2 class="home-invite-title" id="inicio-invite-title">Escríbenos o visita nuestras oficinas; con gusto atenderemos tu consulta.</h2>
+              </div>
+              <a class="btn btn-light" href="#contacto">Contacto</a>
             </div>
           </section>
         </section>

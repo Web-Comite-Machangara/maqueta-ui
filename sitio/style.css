@@ -205,12 +205,8 @@ ul { margin: 0; padding: 0; list-style: none; }
 .hero-media {
   position: absolute; inset: 0; z-index: 0;
   background-color: #273576;
-  background-image: url("img/portada-inicio.webp");
-  background-size: cover;
-  background-position: center 55%;
-  background-repeat: no-repeat;
 }
-.hero-media span { display: none; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 55%; }
 .hero::after {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background:
@@ -332,21 +328,6 @@ ul { margin: 0; padding: 0; list-style: none; }
 .media-tall { min-height: 280px; border-radius: 14px; }
 .media-md { min-height: 160px; }
 .media-sm { width: 150px; min-height: 110px; flex: none; border-radius: 10px; }
-
-/* Foto de "Conservación de la cuenca" (Inicio) */
-#inicio .split .media-tall {
-  background: url("img/paramo-andino.webp") center 60% / cover no-repeat;
-}
-#inicio .split .media-tall span { display: none; }
-
-/* Fotos de "Noticias y redes sociales" (Inicio) */
-#inicio .news-grid .news-card:nth-of-type(1) .media-sm {
-  background: url("img/monitoreo-agua.webp") center / cover no-repeat;
-}
-#inicio .news-grid .news-card:nth-of-type(2) .media-sm {
-  background: url("img/equipo-de-conservacion.webp") center / cover no-repeat;
-}
-#inicio .news-grid .media-sm span { display: none; }
 
 .feature-list { display: flex; flex-direction: column; gap: 12px; }
 .feature-list li { display: flex; align-items: center; gap: 12px; font-size: 14.5px; font-weight: 600; }
@@ -891,6 +872,101 @@ a.video-card .video-thumb { background: var(--muted); }
 .lightbox-prev { left: 18px; }
 .lightbox-next { right: 18px; }
 
+/* ---------- Inicio (composición editorial) ---------- */
+body[data-page="inicio"] { overflow-x: clip; }
+body[data-page="inicio"] .layout { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
+body[data-page="inicio"] .sidebar { display: none; }
+
+#inicio .home-hero {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  min-height: 85vh;
+  min-height: 85svh;
+  border-radius: 0;
+}
+#inicio .home-hero-content {
+  width: min(calc(100% - 2 * var(--pad)), 1200px);
+  max-width: none;
+  margin-inline: auto;
+  gap: 16px;
+  padding: 0 0 128px;
+}
+#inicio .home-hero-title { font-size: clamp(32px, 4.6vw, 50px); letter-spacing: -1.6px; line-height: 1.06; }
+
+#inicio .home-access {
+  position: relative; z-index: 3;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px; margin-top: -96px; padding: 0 34px;
+}
+#inicio .home-access-card {
+  display: flex; align-items: center; gap: 14px;
+  padding: 18px 20px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .16s ease, border-color .16s ease;
+}
+#inicio .home-access-card:hover,
+#inicio .home-access-card:focus-visible { transform: translateY(-3px); border-color: var(--blue); }
+#inicio .home-access-card .card-icon { width: 42px; height: 42px; }
+#inicio .home-access-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#inicio .home-access-title { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.2; color: var(--slate); }
+#inicio .home-access-sub { font-size: 12.5px; color: var(--muted-fg); }
+#inicio .home-access-arrow { margin-left: auto; font-size: 17px; color: var(--icon-subtle); transition: transform .16s ease, color .16s ease; }
+#inicio .home-access-card:hover .home-access-arrow { color: var(--blue); transform: translate(2px, -2px); }
+
+#inicio .home-statement {
+  display: grid; grid-template-columns: 180px minmax(0, 1fr);
+  gap: 20px 44px; align-items: start; padding: 22px 0 0;
+}
+#inicio .home-statement .side-label { padding-top: 10px; }
+#inicio .home-statement-body { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+#inicio .home-statement-text {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(24px, 3.2vw, 37px); line-height: 1.2; letter-spacing: -1.1px;
+  color: var(--navy); max-width: 34ch;
+}
+
+#inicio .home-photo-band {
+  display: grid; grid-template-columns: 1.1fr minmax(0, 1fr) 1.1fr;
+  gap: 14px; align-items: start;
+}
+#inicio .home-photo { margin: 0; overflow: hidden; border-radius: 16px; background: var(--muted); }
+#inicio .home-photo img { width: 100%; height: 100%; object-fit: cover; }
+#inicio .home-photo-tall { aspect-ratio: 4 / 3; }
+#inicio .home-photo-offset { aspect-ratio: 4 / 3; margin-top: 32px; }
+#inicio .home-photo-slim { aspect-ratio: 4 / 3; }
+
+#inicio .home-community {
+  display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 44px; align-items: center;
+}
+#inicio .home-community-media { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+#inicio .home-community-photo { margin: 0; overflow: hidden; border-radius: 16px; background: var(--muted); aspect-ratio: 3 / 4; }
+#inicio .home-community-photo img { width: 100%; height: 100%; object-fit: cover; }
+#inicio .home-community-photo-offset { margin-top: 48px; }
+#inicio .home-community-body { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+
+#inicio .home-conservation { gap: 28px; }
+#inicio .home-conservation-media { margin: 0; overflow: hidden; border-radius: 18px; background: var(--muted); }
+#inicio .home-conservation-media img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 55%; }
+#inicio .home-conservation-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px 48px; align-items: start; }
+#inicio .home-conservation-copy { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+
+#inicio .home-logros { background: var(--sand); border-radius: 20px; padding: 34px; }
+
+#inicio .home-noticias .embed-body { -webkit-line-clamp: 5; }
+#inicio .news-card { flex-direction: column; gap: 0; padding: 0; overflow: hidden; }
+#inicio .news-card .news-media { margin: 0; width: 100%; flex: none; aspect-ratio: 16 / 10; overflow: hidden; background: var(--muted); }
+#inicio .news-card .news-media img { width: 100%; height: 100%; object-fit: cover; }
+#inicio .news-card .news-body { padding: 16px; }
+
+#inicio .home-invite { align-items: center; gap: 28px; padding: 40px 44px; }
+#inicio .home-invite-title {
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(22px, 2.8vw, 32px); line-height: 1.22; letter-spacing: -0.9px;
+  max-width: 26ch;
+}
+
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
   :root { --pad: 40px; }
@@ -929,6 +1005,22 @@ a.video-card .video-thumb { background: var(--muted); }
   .historia-photo { order: -1; height: auto; aspect-ratio: 4 / 3; }
   .page-header .lead { max-width: none; }
   html { scroll-padding-top: 96px; }
+  #inicio .home-hero-content { padding: 0 0 48px; }
+  #inicio .home-hero::after {
+    background:
+      linear-gradient(90deg, rgba(12, 18, 32, .35) 0%, rgba(12, 18, 32, .12) 60%, rgba(12, 18, 32, .30) 100%),
+      linear-gradient(180deg, rgba(12, 18, 32, .28) 0%, rgba(12, 18, 32, .40) 40%, rgba(12, 18, 32, .86) 100%);
+  }
+  #inicio .home-access { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 0; padding: 0; }
+  #inicio .home-statement { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #inicio .home-statement .side-label { padding-top: 0; }
+  #inicio .home-photo-band { grid-template-columns: 1fr 1fr; }
+  #inicio .home-photo-offset { margin-top: 0; }
+  #inicio .home-photo-slim { grid-column: 1 / -1; aspect-ratio: 16 / 9; margin-top: 0; }
+  #inicio .home-community { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  #inicio .home-community-media { order: -1; }
+  #inicio .home-conservation-body { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  #inicio .home-invite { flex-direction: column; align-items: flex-start; padding: 30px 26px; }
   .footer-top { gap: 32px; }
   .footer-brand { width: 100%; }
 }
@@ -953,6 +1045,12 @@ a.video-card .video-thumb { background: var(--muted); }
   .doc-row .tag { order: 4; }
   .doc-row .badge { order: 5; }
   .doc-row .icon-btn { order: 6; margin-left: auto; }
+  #inicio .home-hero-content { padding: 0 0 36px; }
+  #inicio .home-hero .hero-media img { object-position: 40% 50%; }
+  #inicio .home-statement-text { letter-spacing: -0.6px; }
+  #inicio .home-photo-band { gap: 10px; }
+  #inicio .home-community-photo-offset { margin-top: 28px; }
+  #inicio .home-logros { padding: 20px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
