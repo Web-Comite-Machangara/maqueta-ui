@@ -66,7 +66,7 @@
       var id = getYouTubeId(url);
       if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
       var card = document.createElement("a");
-      card.className = "video-card";
+      card.className = "video-card glass glass--light";
       card.href = url;
       card.target = "_blank";
       card.rel = "noopener";
@@ -467,7 +467,7 @@
 
   function eventCardElement(event) {
     var card = document.createElement("article");
-    card.className = "event-card";
+    card.className = "event-card glass glass--light";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-haspopup", "dialog");
