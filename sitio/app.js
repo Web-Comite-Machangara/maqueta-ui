@@ -17,6 +17,9 @@
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function icons() { if (window.lucide && typeof window.lucide.createIcons === "function") window.lucide.createIcons(); }
+  function motionBehavior() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  }
 
   /* ---------- videos institucionales ---------- */
   function getYouTubeId(url) {
@@ -66,7 +69,7 @@
       var id = getYouTubeId(url);
       if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
       var card = document.createElement("a");
-      card.className = "video-card";
+      card.className = "video-card glass glass--light";
       card.href = url;
       card.target = "_blank";
       card.rel = "noopener";
@@ -174,7 +177,7 @@
       var target = document.getElementById(section);
       if (target) {
         window.requestAnimationFrame(function () {
-          target.scrollIntoView({ behavior: "smooth", block: "start" });
+          target.scrollIntoView({ behavior: motionBehavior(), block: "start" });
         });
       }
     } else {
@@ -197,11 +200,13 @@
   var heroEl = document.querySelector("#inicio .home-hero");
   var lensLayer = document.querySelector(".header-lens");
   var toneFrame = null;
+  var mobileToneQuery = window.matchMedia("(max-width: 900px)");
+  var lensToneQuery = window.matchMedia("(min-width: 901px) and (hover: hover)");
 
   function imageBehindHeader() {
     var hh = headerEl.getBoundingClientRect().height;
     var y = Math.round(hh * 0.72);
-    var xs = [0.18, 0.5, 0.82];
+    var xs = mobileToneQuery.matches ? [0.5] : [0.18, 0.5, 0.82];
     for (var i = 0; i < xs.length; i++) {
       var stack = document.elementsFromPoint(Math.round(window.innerWidth * xs[i]), y);
       for (var j = 0; j < stack.length && j < 14; j++) {
@@ -225,7 +230,7 @@
       var hr = heroEl.getBoundingClientRect();
       overHero = hr.top <= 0 && hr.bottom >= headerEl.offsetHeight;
     }
-    if (lensLayer && heroEl) {
+    if (lensLayer && heroEl && lensToneQuery.matches) {
       var vw = document.documentElement.clientWidth;
       var heroH = heroEl.offsetHeight;
       var heroImg = heroEl.querySelector(".hero-media img");
@@ -315,7 +320,7 @@
       openDropdown(false);
       if (currentPage === page) {
         var target = document.getElementById(section);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+        if (target) target.scrollIntoView({ behavior: motionBehavior(), block: "start" });
         history.replaceState(null, "", "#" + page + "/" + section);
       } else {
         navigate(page, section);
@@ -332,7 +337,7 @@
       event.preventDefault();
       openDropdown(false);
       if (currentPage === page) {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0, behavior: motionBehavior() });
         history.replaceState(null, "", href);
       } else {
         navigate(page);
@@ -467,7 +472,7 @@
 
   function eventCardElement(event) {
     var card = document.createElement("article");
-    card.className = "event-card";
+    card.className = "event-card glass glass--light";
     card.tabIndex = 0;
     card.setAttribute("role", "button");
     card.setAttribute("aria-haspopup", "dialog");
@@ -685,7 +690,7 @@
           var max = carousel.scrollWidth - carousel.clientWidth;
           carousel.scrollTo({
             left: Math.min(page * agendaPageStep, max),
-            behavior: "smooth"
+            behavior: motionBehavior()
           });
         };
       })(i));
@@ -725,12 +730,12 @@
     }
     if (prev && carousel) {
       prev.addEventListener("click", function () {
-        carousel.scrollBy({ left: -agendaPageStep, behavior: "smooth" });
+        carousel.scrollBy({ left: -agendaPageStep, behavior: motionBehavior() });
       });
     }
     if (next && carousel) {
       next.addEventListener("click", function () {
-        carousel.scrollBy({ left: agendaPageStep, behavior: "smooth" });
+        carousel.scrollBy({ left: agendaPageStep, behavior: motionBehavior() });
       });
     }
     if (reset) reset.addEventListener("click", showAgendaUpcoming);
